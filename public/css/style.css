@@ -97,6 +97,12 @@ body {
 .glow.on {
   opacity: 1;
 }
+/* The light only shows in the dark theme. */
+@media (prefers-color-scheme: light) {
+  .glow {
+    display: none;
+  }
+}
 
 .page {
   position: relative;
@@ -271,6 +277,19 @@ section > :last-child {
 .card-title {
   font-weight: 700;
   color: var(--strong);
+}
+
+/* Job title on the left, company pushed to the right edge. */
+.card-body > .card-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+
+.card-company {
+  margin-left: auto;
+  text-align: right;
 }
 
 .card-arrow {
@@ -480,8 +499,29 @@ main ul:not([class]) {
   .site-header {
     margin-bottom: 48px;
   }
+  /* Phones: date on the left and company on the right of the top line,
+     job title and the rest full width below. */
   .card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+  }
+  .card-body,
+  .card-body > .card-title {
+    display: contents;
+  }
+  .card-body > span,
+  .card-role {
+    grid-column: 1 / -1;
+  }
+  .card-date {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: baseline;
+    padding-top: 0;
+  }
+  .card-company {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: baseline;
   }
 }
 
