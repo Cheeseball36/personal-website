@@ -13,7 +13,8 @@ public/                  everything that goes on the server
   projects/example.html  one project page — copy it for each project
   writing/index.html     post list
   writing/example.html   one post — copy it for each post
-  interests.html
+  interests/index.html   interests list
+  interests/example.html one interest — copy it for each interest
   css/style.css          all styles; colors are the variables at the top
   js/site.js             the light that follows the cursor
   fonts/                 Lato (SIL Open Font License, see OFL.txt)
@@ -23,7 +24,7 @@ brand/                   JM monogram files
 ```
 
 The header and footer are repeated in every page, so a change to the nav has to
-be made in each HTML file. Pages inside `projects/` and `writing/` reach shared
+be made in each HTML file. Pages inside `projects/`, `writing/` and `interests/` reach shared
 files with `../` (for example `../css/style.css`).
 
 ## Preview locally
@@ -40,12 +41,13 @@ The site is static, so publishing is copying `public/` into the web server's
 folder (`/var/www/htdocs` on OpenBSD `httpd`, as in https://sive.rs/ti):
 
 ```bash
-rsync -avz --delete public/ USER@YOUR-SERVER:/var/www/htdocs/
+rsync -avz --delete --exclude=/pub/ --exclude=example.html --chmod=D755,F644 public/ jackson@jacksonmercuri.com:/var/www/htdocs/
 ```
 
-Replace `USER@YOUR-SERVER`. `--delete` removes files on the server that are no
-longer in `public/`. Windows has no `rsync` by default; run it from WSL, or use
-`scp -r public/* USER@YOUR-SERVER:/var/www/htdocs/` instead.
+Run it from WSL (Windows has no `rsync`). `--delete` removes files on the server
+that are no longer in `public/`; `--exclude=/pub/` protects the shared-files
+folder on the server from that. `--exclude=example.html` keeps the page
+templates off the live site (they stay in git).
 
 Only `public/` is ever uploaded. `pre-build-files/` (resume) is ignored by git
 and must stay off the server.

@@ -21,7 +21,7 @@ Jackson Mercuri's personal site: static HTML, CSS and a little JavaScript. See
 - Only `public/` is the site. `pre-build-files/` holds the resume (phone number,
   email) and is gitignored — never copy contact details from it into `public/`,
   and check for them before committing.
-- Use document-relative links (`../css/style.css` from `projects/` and `writing/`),
+- Use document-relative links (`../css/style.css` from `projects/`, `writing/` and `interests/`),
   so pages work both on the server and when opened directly.
 - The site will be served by OpenBSD `httpd` from `/var/www/htdocs`
   (https://sive.rs/ti), so everything must work as static files.
@@ -32,8 +32,9 @@ Jackson Mercuri's personal site: static HTML, CSS and a little JavaScript. See
   made in all pages. Nav order: Projects, Writing, Interests.
 - The current page's nav link gets `aria-current="page"`. On the home page the
   site name carries it instead; elsewhere the name is muted grey.
-- New projects and posts are copies of `projects/example.html` and
-  `writing/example.html`, added to the matching `index.html` list.
+- New projects, posts and interests are copies of `projects/example.html`,
+  `writing/example.html` and `interests/example.html`, added to the matching
+  `index.html` list.
 - External links open in a new tab with `rel="noopener noreferrer"` and a
   visually hidden "(opens in new tab)"; internal links do not.
 
@@ -73,8 +74,9 @@ Jackson Mercuri's personal site: static HTML, CSS and a little JavaScript. See
   `jackson` (key-based); `doas` works without a password, so ask before any
   admin change.
 - Upload the site from WSL:
-  `rsync -avz --delete --exclude=/pub/ --chmod=D755,F644 public/ jackson@jacksonmercuri.com:/var/www/htdocs/`
-  (`/pub/` is Jackson's shared-files folder: never delete it). Uploading
+  `rsync -avz --delete --exclude=/pub/ --exclude=example.html --chmod=D755,F644 public/ jackson@jacksonmercuri.com:/var/www/htdocs/`
+  (`/pub/` is Jackson's shared-files folder: never delete it; the `example.html`
+  templates stay in git but off the live site). Uploading
   publishes; confirm with Jackson first.
 - `relayd` terminates TLS and forwards to `httpd` on 127.0.0.1:8080.
 
