@@ -387,6 +387,11 @@ article h2 {
   margin: 2em 0 0.6em;
 }
 
+/* A heading with a date under it keeps the date tight, like the page title. */
+article h2:has(+ .meta) {
+  margin-bottom: 0;
+}
+
 .back {
   display: inline-block;
   margin-bottom: 32px;

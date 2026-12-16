@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Tree · Jackson Mercuri</title>
+  <meta name="description" content="Family Tree Program">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/lato-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/lato-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="site-header">
+      <a class="site-name" href="../index.html">Jackson Mercuri</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../projects/index.html" aria-current="page">Projects</a>
+        <a href="../writing/index.html">Writing</a>
+        <a href="../interests.html">Interests</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <a class="back" href="index.html">Back to projects</a>
+        <h1>Family Tree</h1>
+        <p class="meta">October & November 2026</p>
+        <p>One thing I think everyone has at least some level of interest in, is knowing where we came from. I realized I had bits and pieces of information, but not a solid understanding of my family history.</p>
+        <p>Before my Concert Finder program, I asked around my family if anyone had a family tree, and thankfully an extended cousin (I think?) had one. She sent it over, and I quickly got to work... drawing lines and text boxes and formatting the entire thing in Excel.</p>
+        <p>No joke, this took me probably 15 hours, and I don't even have that big of a family. Then after speaking with another cousin of mine about AI in general, he said I should have just uploaded the image to Claude and have it put together a program. Why didn't I think of that?</p>
+        <p>Before jumping straight in, I wanted to implement the lessons I learned from the previous project. I spent quite some time detailing a prompt, then threw that bad boy into plan mode. Similar to the Concert Finder, within a prompt I had a semi reasonably working program.</p>
+        <p>The program is written in TypeScript with HTML and CSS used for the look, and built with Electron, React, and TypeScript. I had to ask Claude to make sure here, as I'm trying to sound like I know what I'm talking about. You open up the program, and you're immediately taken to a dynamic canvas where you're able to build a tree.</p>
+        <p>I ran into issues during my refinement stage. I was asking for features, and just trying to rush through getting them implemented. I was not being specific, and it was costing me more time on the back end than it would have if had I really planned and thought through what I wanted.</p>
+        <p>Features include adding cards to display family members, creating different trees, selecting groups of people, moveable connection lines, a section to add information for a group of families, plenty of formatting options, and much more. </p>
+        <h2>Takeaways</h2>
+        <ul>
+          <li>Take time not only in the beginning to define what you want, as well as throughout the whole build process.</li>
+          <li>I'm ingrained in tools I already use - many of my features were taken straight from Microsoft 365</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      Focusing on the 2nd 50%
+    </footer>
+  </div>
+
+  <script src="../js/site.js"></script>
+</body>
+</html>
