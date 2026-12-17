@@ -35,6 +35,8 @@ Jackson Mercuri's personal site: static HTML, CSS and a little JavaScript. See
 - New projects, posts and interests are copies of `projects/example.html`,
   `writing/example.html` and `interests/example.html`, added to the matching
   `index.html` list.
+- Every public page is also listed in `public/sitemap.xml` (for Google); add a
+  line there for each new page.
 - External links open in a new tab with `rel="noopener noreferrer"` and a
   visually hidden "(opens in new tab)"; internal links do not.
 

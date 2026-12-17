@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page Google should list. Add a line for each new page; leave out
+     example.html and the contact sent / not-sent pages. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://jacksonmercuri.com/</loc></url>
+  <url><loc>https://jacksonmercuri.com/contact/</loc></url>
+  <url><loc>https://jacksonmercuri.com/projects/</loc></url>
+  <url><loc>https://jacksonmercuri.com/projects/keyboard_shortcuts.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/projects/personal_website.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/projects/family_tree.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/projects/concert_finder.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/projects/gsu.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/projects/acg.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/writing/</loc></url>
+  <url><loc>https://jacksonmercuri.com/writing/removing_noise.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/writing/collection.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/interests/</loc></url>
+  <url><loc>https://jacksonmercuri.com/interests/psychedelics.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/interests/health_wellness.html</loc></url>
+  <url><loc>https://jacksonmercuri.com/interests/spanish.html</loc></url>
+</urlset>
