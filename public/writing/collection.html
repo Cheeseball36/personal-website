@@ -39,17 +39,31 @@
         <p>With the keyboard below, you can change the key mappings to whatever you'd like. I've changed my F1 key to be the same as F2 so there is no more accidental help page popping up on Excel. I've assigned the blank keys in the top right to be parentheses, a comma, and a dollar sign.
           The key that looks like a mic is set to a macro of CTRL + Shift + M so it is a one click for muting and unmuting on Teams calls. You can get as fancy as you'd like here.</p>
         <p>Equipment that I use:</p>
-        <ul>
-          <li>Keychron Q6 Max with side printed keycaps, red switches</li>
-        <!--KEYCHRON Q6 MAX LINK AND IMAGE DISPLAY | https://www.keychron.com/products/keychron-q6-max-qmk-via-wireless-custom-mechanical-keyboard?variant=41089562148953-->
-        </ul>
-        <ul>
-          <li>Logitech MX Master 3S</li>
-        <!--LOGITECH MX MASTER 3S LINK AND IMAGE DISPLAY | https://www.logitech.com/en-us/shop/p/mx-master-3s.910-007500-->
-        </ul>
-        <ul>
-          <li>BenQ Monitor Light Bar</li>
-        <!--BENQ MONITOR LIGHT BAR LINK AND IMAGE DISPLAY | https://www.benq.com/en-us/lighting/monitor-light/screenbar-halo-2.html-->
+        <!-- Product tiles. --tile-bg matches the photo's own background so the
+             photo blends into its tile. Each tile opens the product page. -->
+        <ul class="products" role="list">
+          <li>
+            <a class="product" href="https://www.keychron.com/products/keychron-q6-max-qmk-via-wireless-custom-mechanical-keyboard?variant=41089562148953" target="_blank" rel="noopener noreferrer">
+              <span class="product-image" style="--tile-bg: #ffffff"><img src="../images/products/keychron.png" width="659" height="192" alt=""></span>
+              <span class="product-name">Keychron Q6 <span class="nowrap">Max <svg class="card-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
+              <span class="product-detail">Side printed keycaps, red switches</span>
+              <span class="visually-hidden"> (opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a class="product" href="https://www.logitech.com/en-us/shop/p/mx-master-3s.910-007500" target="_blank" rel="noopener noreferrer">
+              <span class="product-image" style="--tile-bg: #eaebed"><img src="../images/products/logitech_master.png" width="205" height="281" alt=""></span>
+              <span class="product-name">Logitech MX Master <span class="nowrap">3S <svg class="card-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
+              <span class="visually-hidden"> (opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a class="product" href="https://www.benq.com/en-us/lighting/monitor-light/screenbar-halo-2.html" target="_blank" rel="noopener noreferrer">
+              <span class="product-image" style="--tile-bg: #090909"><img src="../images/products/benq_light_bar.png" width="1033" height="462" alt=""></span>
+              <span class="product-name">BenQ Monitor Light <span class="nowrap">Bar <svg class="card-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
+              <span class="visually-hidden"> (opens in new tab)</span>
+            </a>
+          </li>
         </ul>
 
         <h2>A Nice Pillow, Sheets, Bedding</h2>
@@ -61,7 +75,15 @@
 
         <h2>Roka Red Light Glasses</h2>
         <p>I use these in the morning and at night, and they help really well with eye strain. It takes a moment for your eyes to adjust to the color difference, but makes a noticeable difference in my concentration and sleep.</p>
-        <!--ROKA RED LIGHT GLASSES LINK AND IMAGE DISPLAY | https://www.roka.com/collections/winddown-eyewear-->        
+        <ul class="products" role="list">
+          <li>
+            <a class="product" href="https://www.roka.com/collections/winddown-eyewear" target="_blank" rel="noopener noreferrer">
+              <span class="product-image" style="--tile-bg: #f7f7f7"><img src="../images/products/roka_glasses.png" width="293" height="292" alt=""></span>
+              <span class="product-name">Roka Red Light <span class="nowrap">Glasses <svg class="card-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
+              <span class="visually-hidden"> (opens in new tab)</span>
+            </a>
+          </li>
+        </ul>
         
       </article>
     </main>

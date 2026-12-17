@@ -54,7 +54,7 @@
     if (!viewer) {
       viewer = document.createElement("dialog");
       viewer.className = "viewer";
-      viewer.setAttribute("aria-label", "Full-size screenshot");
+      viewer.setAttribute("aria-label", "Full-size image");
       viewer.innerHTML =
         '<button type="button" class="viewer-close" aria-label="Close">' +
         '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>' +
@@ -90,9 +90,18 @@
     count.setAttribute("aria-live", "polite");
 
     function show(i) {
+      // If keyboard focus is on the slide being hidden, move it to the new one.
+      var slideHadFocus = Array.prototype.indexOf.call(slides, document.activeElement) !== -1;
       index = (i + slides.length) % slides.length; // wrap around at the ends
       slides.forEach(function (slide, n) {
         slide.classList.toggle("current", n === index);
+      });
+      if (slideHadFocus) slides[index].focus();
+      // Images marked loading="lazy" load when shown; fetch the neighbours
+      // early so the next click is instant.
+      [index + 1, index - 1].forEach(function (n) {
+        var img = slides[(n + slides.length) % slides.length].querySelector("img");
+        if (img) img.loading = "eager";
       });
       count.textContent = index + 1 + " / " + slides.length;
     }
@@ -110,8 +119,8 @@
     });
     if (slides.length === 1) return; // a single image needs no controls
 
-    var prev = makeButton("prev", "Previous screenshot");
-    var next = makeButton("next", "Next screenshot");
+    var prev = makeButton("prev", "Previous image");
+    var next = makeButton("next", "Next image");
     prev.addEventListener("click", function () { show(index - 1); });
     next.addEventListener("click", function () { show(index + 1); });
 
@@ -121,6 +130,8 @@
     frame.after(controls);
 
     carousel.addEventListener("keydown", function (e) {
+      // Leave shortcuts such as Alt+Left (browser Back) alone.
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.key === "ArrowLeft") { show(index - 1); e.preventDefault(); }
       if (e.key === "ArrowRight") { show(index + 1); e.preventDefault(); }
     });
@@ -129,6 +140,7 @@
     var startX = null;
     var startY = 0;
     frame.addEventListener("touchstart", function (e) {
+      if (e.touches.length > 1) { startX = null; return; } // a pinch, not a swipe
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
     }, { passive: true });

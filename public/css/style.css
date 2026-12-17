@@ -501,26 +501,20 @@ main ul:not([class]) {
   margin: 0 0 1.6em;
 }
 
-/* One fixed frame per carousel: every image fits inside it without being
-   stretched, cropped or enlarged, so the page never jumps between slides. */
+/* Without JavaScript every image shows, one under another. */
 .carousel-frame {
-  position: relative;
-  aspect-ratio: var(--frame, 3 / 2);
-  min-height: 0; /* lets max-height win over the image's own height */
-  max-height: 75vh;
+  display: grid;
+  gap: 12px;
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--card-hover-bg);
-  touch-action: pan-y; /* let a sideways swipe change slides */
 }
 
 .carousel-slide {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
   cursor: zoom-in;
 }
 
@@ -533,7 +527,22 @@ main ul:not([class]) {
   border-radius: 4px;
 }
 
-/* Without JavaScript every image shows, one under another. */
+/* With JavaScript: one fixed frame per carousel. Every image fits inside it
+   without being stretched, cropped or enlarged, so the page never jumps
+   between slides. */
+.carousel.ready .carousel-frame {
+  display: block;
+  aspect-ratio: var(--frame, 3 / 2);
+  min-height: 0; /* lets max-height win over the image's own height */
+  max-height: 75vh;
+  touch-action: pan-y pinch-zoom; /* sideways swipes change slides; pinch still zooms */
+}
+
+.carousel.ready .carousel-slide {
+  width: 100%;
+  height: 100%;
+}
+
 .carousel.ready .carousel-slide:not(.current) {
   display: none;
 }
@@ -572,6 +581,13 @@ main ul:not([class]) {
   stroke-linejoin: round;
 }
 
+.carousel-caption {
+  margin-top: 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88em;
+}
+
 .carousel-count {
   min-width: 3.5em;
   text-align: center;
@@ -591,10 +607,87 @@ main ul:not([class]) {
   border-color: var(--muted);
 }
 
+/* ---------- Product tiles (writing/collection.html) ---------- */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  list-style: none;
+  margin: 0 -10px 1.6em;
+  padding: 0;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Same shape for every photo; the photo fits inside without stretching,
+   on a background (--tile-bg) that matches the photo's own. */
+.product-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--tile-bg, #ffffff);
+  overflow: hidden;
+}
+
+.product-image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.product-name {
+  font-weight: 700;
+  color: var(--strong);
+  line-height: 1.4;
+}
+
+.product-detail {
+  color: var(--muted);
+  font-size: 0.88em;
+  line-height: 1.4;
+}
+
+@media (hover: hover) {
+  .product:hover {
+    background: var(--card-hover-bg);
+    border-color: var(--line);
+  }
+  .product:hover .card-arrow {
+    color: var(--strong);
+    transform: translate(2px, -2px);
+  }
+  .products:has(.product:hover) .product:not(:hover):not(:focus-visible) {
+    opacity: 0.5;
+  }
+}
+
+.product:focus-visible {
+  background: var(--card-hover-bg);
+  border-color: var(--line);
+}
+
 /* Full-size viewer opened by clicking a screenshot */
 .viewer {
   width: 100vw;
   height: 100vh;
+  height: 100dvh; /* the visible height on phones, under the browser toolbar */
   max-width: none;
   max-height: none;
   margin: 0;
@@ -656,7 +749,11 @@ main ul:not([class]) {
   }
 }
 
-/* No page scrolling behind the viewer */
+/* No page scrolling behind the viewer. The reserved scrollbar space stops
+   the page shifting sideways when the scrollbar disappears. */
+html {
+  scrollbar-gutter: stable;
+}
 html:has(.viewer[open]) {
   overflow: hidden;
 }
@@ -682,6 +779,9 @@ html:has(.viewer[open]) {
   .card-role {
     grid-column: 1 / -1;
   }
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .card-date {
     grid-row: 1;
     grid-column: 1;
@@ -701,6 +801,9 @@ html:has(.viewer[open]) {
   }
   .glow {
     display: none;
+  }
+  .viewer[open] {
+    animation: none;
   }
   * {
     transition: none !important;
