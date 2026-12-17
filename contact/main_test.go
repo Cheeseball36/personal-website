@@ -239,7 +239,7 @@ func TestGoodSubmission(t *testing.T) {
 	if strings.Contains(v.Subject, "Ada") || strings.Contains(v.Body, "Ohio") {
 		t.Errorf("visitor text leaked where it shouldn't: %+v", v)
 	}
-	if n.To != "me@example.com" || !strings.Contains(n.Body, "ada@example.com") || !strings.Contains(n.Body, "Ohio") {
+	if n.To != "me@example.com" || n.Subject != "Contact form: Ada (ada@example.com)" || !strings.Contains(n.Body, "ada@example.com") || !strings.Contains(n.Body, "Ohio") {
 		t.Errorf("note to Jackson wrong: %+v", n)
 	}
 }

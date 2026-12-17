@@ -685,7 +685,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if err := h.mailer.Send(Message{
 		From:    h.cfg.From,
 		To:      h.cfg.NotifyTo,
-		Subject: "Contact form: " + name,
+		Subject: "Contact form: " + name + " (" + email + ")", // unique per visitor, so Gmail keeps each in its own thread
 		Body:    note,
 	}); err != nil {
 		h.logger.Printf("contact: sending note to you: %v", err) // the visitor's email already went out
