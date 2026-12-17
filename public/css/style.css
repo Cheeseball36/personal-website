@@ -766,23 +766,38 @@ html:has(.viewer[open]) {
   .site-header {
     margin-bottom: 48px;
   }
-  /* Phones: date on the left and company on the right of the top line,
-     job title and the rest full width below. */
-  .card {
-    grid-template-columns: 1fr auto;
-  }
-  .card-body,
-  .card-body > .card-title {
-    display: contents;
-  }
-  .card-body > span,
-  .card-role {
-    grid-column: 1 / -1;
-  }
   .products {
     grid-template-columns: repeat(2, 1fr);
   }
+  /* Project cards on phones: year on its own line above the title, so the
+     text gets the full width. A card whose year is hidden shows no gap. */
+  .card {
+    grid-template-columns: 1fr;
+  }
   .card-date {
+    padding-top: 0;
+  }
+  .card-date:not(:has(.visually-hidden)) {
+    margin-bottom: 4px;
+  }
+  .card:has(.card-date .visually-hidden) {
+    row-gap: 0;
+  }
+  /* Experience cards on phones: date on the left and company on the right of
+     the top line, job title and the rest full width below. Only cards with a
+     company; project cards keep the normal layout. */
+  .card:has(.card-company) {
+    grid-template-columns: 1fr auto;
+  }
+  .card:has(.card-company) .card-body,
+  .card:has(.card-company) .card-body > .card-title {
+    display: contents;
+  }
+  .card:has(.card-company) .card-body > span,
+  .card-role {
+    grid-column: 1 / -1;
+  }
+  .card:has(.card-company) .card-date {
     grid-row: 1;
     grid-column: 1;
     align-self: baseline;
