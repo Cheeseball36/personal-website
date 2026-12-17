@@ -1,14 +1,10 @@
-Hi {name} -
+Hey {name},
 
-Thanks for using the contact form on my website.
+Thank you for using the contact form to reach out.
 
-Please reply to this email now, with whatever you wanted to say.
-(Maybe change the subject to what it's really about.)
+Please reply to this email to get me personally - feel free to change the subject line to what you're reaching out about.
 
-I'll see your reply and get back to you.
+If you didn't fill out the form, someone typed your email address by mistake. No need to respond, and you won't hear from me again.
 
-If you didn't fill out the form, someone typed your address by
-mistake. Ignore this and you won't hear from me again.
-
---
+All the best,
 Jackson Mercuri

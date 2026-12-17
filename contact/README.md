@@ -56,7 +56,7 @@ The browser is sent to `public/contact/sent.html` or `not-sent.html`.
 |---|---|
 | `FROM` | Sender, e.g. `Jackson Mercuri <jackson@yourdomain.com>`. Must be on your own domain, or mail lands in spam. |
 | `REPLY_TO` | Optional. Where replies go, if not the `FROM` address. |
-| `NOTIFY_TO` | Where your "new contact" notes go. |
+| `NOTIFY_TO` | Where your "new contact" notes go. A plain address only, no display name. |
 | `LAST_NAME` | The answer to the human check. Not case-sensitive. Required. |
 | `SMTP_ADDR` | The server's mail program. Default `127.0.0.1:25`. |
 | `PROXY` | `127.0.0.1` on the server: trust `relayd`'s visitor-address header. |
@@ -83,9 +83,18 @@ would send are printed in the terminal. In the Claude app this is the
 
 ## On the server
 
-Installed on 2026-11-26 and running in test mode (`DRY_RUN = 1`) until
-SMTP2GO approves the domain. The contact page shows an "opens soon" note
-instead of the form until then.
+Installed on 2026-11-26; live (`DRY_RUN = 0`) since 2026-12-17. Notes go to
+Jackson's Gmail and visitors' replies go to a `+site` Gmail address (set in
+the server's `contact.conf` only). The previous settings are saved as
+`contact.conf.before-golive`.
+
+`NOTIFY_TO` must be a plain address (`name@example.com`). With a display name
+(`Name <name@example.com>`) the note is refused by smtpd (code 501), because
+the program passes it to the mail server as is. `FROM` and `REPLY_TO` can have
+a display name.
+
+To clear the rate-limit records after a test (for example so your own address
+can be used again): `doas sh -c ': > /var/www/contact/data/log'`.
 
 | Where | What |
 |---|---|
@@ -107,11 +116,10 @@ ssh jackson@jacksonmercuri.com 'mv contact-openbsd contact-new && doas sh instal
 
 After an upgrade, just run the last line: it re-copies the system libraries.
 
-### Going live once SMTP2GO approves the domain
+### Going live (done 2026-12-17)
 
-1. Check plain email works first: send yourself something from `jackson@jacksonmercuri.com`.
-2. On the server: `doas sed -i 's/^DRY_RUN = 1$/DRY_RUN = 0/' /var/www/contact/contact.conf`
-   (optionally set `REPLY_TO` and `NOTIFY_TO` at the same time).
-3. In `public/contact/index.html`, delete the "opens soon" note and the word
-   `hidden` on the form, then upload the site.
-4. Submit the form with an address you can check, and confirm the email arrives.
+1. Checked plain email: a test from `jackson@jacksonmercuri.com` reached Gmail.
+2. Set `DRY_RUN = 0`, `NOTIFY_TO` and `REPLY_TO` in `contact.conf`.
+3. Removed the "opens soon" note and the `hidden` attribute on the form.
+4. Submitted a test to the live program; both emails were delivered, and the
+   test record was cleared.

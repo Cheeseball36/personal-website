@@ -79,6 +79,18 @@ Jackson Mercuri's personal site: static HTML, CSS and a little JavaScript. See
   templates stay in git but off the live site). Uploading
   publishes; confirm with Jackson first.
 - `relayd` terminates TLS and forwards to `httpd` on 127.0.0.1:8080.
+- DNS for the domain is managed at Vultr (ns1/ns2.vultr.com).
+- Mail: `smtpd` delivers incoming mail to `~/Maildir` (so the `mail` command
+  shows nothing; list `~/Maildir/new`). Outgoing mail relays through SMTP2GO
+  (port 465) with the login in `/etc/mail/secrets`: one line,
+  `smtp2go USERNAME:PASSWORD`; the SMTP2GO SMTP user is `jacksonmercuri.com`.
+  Jackson enters the password himself; never read or print that file.
+  After changing it, `doas smtpctl update table secrets` is not enough for a
+  connection already retrying: restart smtpd (`doas rcctl restart smtpd`,
+  with Jackson's OK). A failing relay retries every few seconds, so pause it
+  (`doas smtpctl pause mta`) rather than let it hammer SMTP2GO.
+- SMTP2GO only sends from a verified sender: the domain must be verified on
+  its Sending → Verified Senders page (DNS records at Vultr).
 
 ## Preview
 

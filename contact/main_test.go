@@ -233,7 +233,7 @@ func TestGoodSubmission(t *testing.T) {
 		t.Fatalf("sent %d emails, want 2", len(m.sent))
 	}
 	v, n := m.sent[0], m.sent[1]
-	if v.To != "ada@example.com" || v.ReplyTo != "reply@example.com" || !strings.HasPrefix(v.Body, "Hi Ada -") {
+	if v.To != "ada@example.com" || v.ReplyTo != "reply@example.com" || !strings.HasPrefix(v.Body, "Hey Ada,") {
 		t.Errorf("visitor email wrong: %+v", v)
 	}
 	if strings.Contains(v.Subject, "Ada") || strings.Contains(v.Body, "Ohio") {
