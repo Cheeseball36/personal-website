@@ -1,6 +1,9 @@
 # Source documents (the resume has a phone number) — never publish
 pre-build-files/
 
+# Drop folder for /post-to-site; images are moved into public/ when posted
+screenshots/
+
 # Secrets
 config.json
 .env
