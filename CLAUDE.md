@@ -9,7 +9,8 @@ Jackson Mercuri's personal site: static HTML, CSS and a little JavaScript. See
   wait for Jackson's reaction before the next. Do not build large pieces in one pass.
 - **Jackson writes all site text.** Use Lorem Ipsum for anything new. The only real
   content so far is the companies, titles and years on the experience cards.
-- **Do not use or reference the `personal-website-design` skill.**
+  Claude may write factual details: titles, dates, alt text, meta and page
+  descriptions, file names.
 - **Commit and push only when asked.** Work goes straight to `main`.
 
 ## Hard rules
