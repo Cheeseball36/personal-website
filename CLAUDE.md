@@ -38,6 +38,10 @@ Jackson Mercuri's personal site: static HTML, CSS and a little JavaScript. See
   `index.html` list.
 - Every public page is also listed in `public/sitemap.xml` (for Google); add a
   line there for each new page.
+- Every public page has a `<link rel="canonical">` with its full address, matching
+  its sitemap line (section pages end in `/`, not `index.html`). Change it when
+  copying an `example.html`. The contact pages are `noindex` on purpose: no
+  canonical, not in the sitemap.
 - External links open in a new tab with `rel="noopener noreferrer"` and a
   visually hidden "(opens in new tab)"; internal links do not.
 
